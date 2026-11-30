@@ -41,7 +41,7 @@ export type Game = {
 };
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL
-  ? `${process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, "")}/api`
+  ? `${process.env.NEXT_PUBLIC_API_URL.replace(/\/+$/, "").replace(/\/api$/i, "")}/api`
   : "/api/backend";
 
 type GameInput = Omit<Game, "id">;
@@ -129,7 +129,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
         requestJson<Game[]>(`${API_BASE}/games`, {
           cache: "no-store",
-        }),
+        }).catch(() => [] as Game[]),
       ]);
 
       setMateri(data.materi);
